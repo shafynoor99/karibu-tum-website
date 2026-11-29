@@ -935,66 +935,74 @@ def build_life_detail(t):
         if t["slug"] == "student-association":
             related = [x for x in D["student_life"] if x["slug"] != t["slug"]]
             rel_html = f'<div class="grid grid-3">{"".join(life_card(x, root) for x in related)}</div>' if related else ""
-            return (
-                '<section class="association-hero association-section" aria-labelledby="page-title">'
-                '<div class="container association-hero-inner">'
-                f'{breadcrumbs(root, [("Home", L(root)), ("Student Life", L(root, "student-life")), (t["title"], "")])}'
-                '<div class="association-hero-copy"><span class="gold-bar" aria-hidden="true"></span>'
-                '<p class="association-kicker">Technical University of Mombasa Students Association</p>'
-                '<h1 id="page-title">Student Association</h1>'
-                '<p class="association-lead">TUMSA gives students a constitutional voice in University life, from representation and welfare to policy-making and elections.</p>'
-                '<div class="btn-row"><a class="btn btn-primary" href="#governance">Explore TUMSA governance</a>'
-                f'<a class="btn btn-secondary" href="{L(root, "contact-support")}">Contact the Dean’s Office</a></div></div></div></section>'
-                '<section class="association-intro association-section" aria-labelledby="about-h">'
-                '<div class="container association-intro-grid"><div><span class="gold-bar" aria-hidden="true"></span>'
-                '<h2 id="about-h">One Association. Three distinct roles.</h2>'
-                '<p>TUMSA represents the student fraternity through connected constitutional institutions. Congress makes and approves policy, the Student Council administers and implements decisions, and the University Electoral Commission administers the elections that sustain democratic student leadership.</p></div>'
-                '<aside class="association-principles" aria-label="TUMSA principles"><h3>TUMSA is guided by</h3>'
-                '<ul><li>Representation</li><li>Accountability</li><li>Transparency</li><li>Student participation</li><li>Integrity</li></ul></aside></div></section>'
-                '<section class="association-section association-governance" id="governance" aria-labelledby="governance-h">'
-                '<div class="container">' + section_head("How TUMSA is organised", "The Constitution defines separate responsibilities for policy, administration and elections.", centered=True) +
-                '<div class="governance-grid">'
-                '<article class="governance-card governance-congress"><span class="governance-number">01</span><p class="governance-type">Legislative &amp; policy-making</p><h3>TUMSA Congress</h3>'
-                '<p>The supreme policy-making body of the Association. Congress debates student issues, approves policy and budgets, monitors implementation and exercises constitutional oversight.</p>'
-                '<a class="text-link" href="#congress">Inside Congress ' + ic("arrow") + '</a></article>'
-                '<article class="governance-card"><span class="governance-number">02</span><p class="governance-type">Executive &amp; administration</p><h3>Student Council</h3>'
-                '<p>The executive organ responsible for day-to-day administration and for carrying out Association activities and implementing Congress decisions.</p>'
-                '<a class="text-link" href="#participate">Take part ' + ic("arrow") + '</a></article>'
-                '<article class="governance-card governance-uec"><span class="governance-number">03</span><p class="governance-type">Electoral administration</p><h3>University Electoral Commission</h3>'
-                '<p>The constitutionally established UEC conducts TUMSA elections and maintains order across campaigns, polling and counting. The Dean of Students serves as Returning Officer.</p>'
-                '<a class="text-link" href="#elections">About the UEC ' + ic("arrow") + '</a></article>'
-                '</div></div></section>'
-                '<section class="association-section association-congress" id="congress" aria-labelledby="congress-h"><div class="container">'
-                + section_head("The voice of every constituency", "Congress brings students from across the University into a representative law- and policy-making forum.")
-                + '<div class="constituency-grid" aria-label="Congress constituencies"><span>Schools &amp; Institutes</span><span>Halls of Residence</span><span>Outside Hostels</span><span>Satellite Campuses</span><span>Special Needs</span><span>Religious Representatives</span><span>Sports &amp; Entertainment</span><span>Minority Representation</span></div>'
-                '<div class="congress-details">'
-                '<article><h3>Congress decides</h3><ul><li>Policies and proposals</li><li>Budget allocations</li><li>Congress committees</li><li>UEC appointments</li><li>Constitutional amendments</li></ul></article>'
-                '<article><h3>Congress oversees</h3><ul><li>Implementation of resolutions</li><li>Student Council activities</li><li>Misconduct investigations</li><li>Standing Orders</li><li>Accountability mechanisms</li></ul></article>'
-                '<article><h3>Congress convenes</h3><ul><li>Ordinary sittings at the Main Campus</li><li>At least twice each semester</li><li>Members sworn in at inauguration</li><li>Speaker elected by Congress</li><li>Standing Orders approved by a two-thirds majority</li></ul></article>'
-                '</div></div></section>'
-                '<section class="association-section association-elections" id="elections" aria-labelledby="elections-h"><div class="container election-layout">'
-                '<div class="election-copy"><span class="gold-bar" aria-hidden="true"></span><p class="association-kicker">University Electoral Commission</p><h2 id="elections-h">Fair process. Clear responsibilities.</h2>'
-                '<p>The UEC administers elections for Congress and the Student Council, Congress officers, team captains and class representatives.</p>'
-                '<p>Congress vets and appoints seven UEC student members. At its first meeting, the UEC elects a Chairperson. Student members vote at sittings; the Dean of Students, as ex-officio Returning Officer, does not vote.</p></div>'
-                '<div class="election-process" aria-label="Election process">'
-                '<article><span>1</span><div><h3>Nominate</h3><p>The UEC oversees nominations and provides candidates with relevant information.</p></div></article>'
-                '<article><span>2</span><div><h3>Campaign &amp; vote</h3><p>The UEC maintains order and determines polling arrangements under the Constitution.</p></div></article>'
-                '<article><span>3</span><div><h3>Count &amp; declare</h3><p>The Returning Officer presides over counting; the UEC oversees tallying and publishes results promptly.</p></div></article>'
-                '<article><span>4</span><div><h3>Petition</h3><p>A candidate or TUMSA member may lodge a petition through the Independent Election Petition Panel process.</p></div></article>'
-                '</div></div></section>'
-                '<section class="association-section association-welfare" aria-labelledby="welfare-h"><div class="container welfare-layout">'
-                '<div><span class="gold-bar" aria-hidden="true"></span><h2 id="welfare-h">Representation beyond meetings</h2><p>TUMSA representation also focuses on the everyday concerns that shape student life.</p></div>'
-                '<div class="welfare-list"><article><h3>Accommodation &amp; catering</h3><p>Hostels, outside housing and access to affordable meals.</p></article>'
-                '<article><h3>Health &amp; inclusion</h3><p>Health services, hygiene, clean water and equitable participation for students with special needs.</p></article>'
-                '<article><h3>Community &amp; activities</h3><p>Sports, entertainment, community service and cooperation across student communities.</p></article></div></div></section>'
-                '<section class="association-section association-participate" id="participate" aria-labelledby="participate-h"><div class="container"><div class="participate-panel">'
-                '<div><p class="association-kicker">Your voice matters</p><h2 id="participate-h">Make your concerns count.</h2><p>Speak with your representative, take part in legitimate Association activities and help shape TUMSA’s priorities.</p></div>'
-                f'<div class="btn-row"><a class="btn btn-gold" href="{L(root, "contact-support")}">Contact Support</a>'
-                f'<a class="btn btn-outline-light" href="{L(root, "announcements-events")}">View announcements</a></div></div></div></section>'
-                '<section class="association-section association-related" aria-labelledby="related-h"><div class="container">'
-                + section_head("Related Student Life", "More ways to get involved.", action=("All of Student Life", L(root, "student-life"))) +
-                rel_html + '</div></section>'
+            crumbs = breadcrumbs(root, [("Home", L(root)), ("Student Life", L(root, "student-life")), (t["title"], "")])
+            h = hero(
+                t["title"], t["hero_intro"], root,
+                actions=(f'<a class="btn btn-primary" href="#about-tumsa">About TUMSA</a>'
+                         f'<a class="btn btn-secondary" href="#components">Explore TUMSA components</a>'),
+                photo=t["image"] if exists(t.get("image")) else None,
+                crumbs=crumbs, photo_alt=t.get("image_alt", "")
             )
+            about = (
+                '<section class="section student-association-about" id="about-tumsa" aria-labelledby="about-tumsa-h">'
+                '<div class="container"><div class="student-association-about-grid">'
+                '<div class="student-association-about-copy"><span class="gold-bar" aria-hidden="true"></span>'
+                '<p class="student-association-eyebrow">About TUMSA</p><h2 id="about-tumsa-h">A representative voice for every student.</h2>'
+                '<p>The Technical University of Mombasa Students Association represents students, promotes their welfare and protects their rights and interests. Guided by its Constitution, TUMSA provides a democratic channel for students to raise concerns and participate in University life.</p>'
+                '<p>Its work is rooted in participation, accountability, integrity, inclusion and social justice. The Student Council carries out executive and day-to-day work; Congress provides the legislative and policy-making forum.</p></div>'
+                '<aside class="student-association-about-panel"><h3>What TUMSA works for</h3>'
+                '<div class="student-association-pillar-grid"><article><strong>01</strong><span>Student representation</span></article>'
+                '<article><strong>02</strong><span>Welfare &amp; rights</span></article><article><strong>03</strong><span>Fair participation</span></article>'
+                '<article><strong>04</strong><span>Unity &amp; inclusion</span></article></div></aside>'
+                '</div></div></section>'
+            )
+            sample_leaders = t.get("sample_leaders", [])
+            leader_cards = "".join(
+                f'<article class="student-association-leader-card">'
+                f'<div class="student-association-leader-photo" role="img" aria-label="Illustrative portrait placeholder for {e(leader["name"])}">'
+                f'<span aria-hidden="true">{e(leader["initials"])}</span></div>'
+                f'<div class="student-association-leader-details"><p class="student-association-leader-status">Sample profile</p>'
+                f'<h3>{e(leader["name"])}</h3><p class="student-association-leader-role">{e(leader["role"])}</p>'
+                f'<p class="student-association-leader-phone"><span>Phone</span>{e(leader["phone"])}</p></div></article>'
+                for leader in sample_leaders
+            )
+            leaders = (
+                '<section class="section section-soft student-association-leaders" id="leaders" aria-labelledby="leaders-h">'
+                '<div class="container"><div class="section-head"><div><span class="gold-bar" aria-hidden="true"></span>'
+                '<p class="student-association-eyebrow">Leadership</p><h2 id="leaders-h">Current TUMSA leaders</h2>'
+                '<p>Sample roster preview — replace these demo profiles with confirmed office-holders before publishing.</p></div></div>'
+                f'<div class="student-association-leader-grid">{leader_cards}</div>'
+                '<p class="student-association-demo-note">All names, roles and masked phone numbers below are fictional layout samples, not real TUMSA member details.</p>'
+                '</div></section>'
+            )
+            components = (
+                '<section class="section student-association-components" id="components" aria-labelledby="components-h">'
+                '<div class="container"><div class="section-head centered"><div><span class="gold-bar" aria-hidden="true"></span>'
+                '<p class="student-association-eyebrow">How the Association works</p><h2 id="components-h">TUMSA components</h2>'
+                '<p>Representation and elections are supported by two distinct constitutional bodies.</p></div></div>'
+                '<div class="student-association-component-grid">'
+                '<article class="student-association-component student-association-congress" id="congress">'
+                '<div class="student-association-component-heading"><span class="student-association-component-icon" aria-hidden="true">01</span>'
+                '<div><p class="student-association-eyebrow">Representative &amp; policy-making body</p><h3>TUMSA Congress</h3></div></div>'
+                '<p>Congress is TUMSA’s supreme policy-making body. It brings representatives from schools, institutes, halls, campuses and student constituencies together to deliberate on matters affecting students.</p>'
+                '<div class="student-association-function-grid"><div><strong>Sets direction</strong><span>Debates and approves policies, proposals and budgets.</span></div>'
+                '<div><strong>Represents students</strong><span>Provides a forum for constituency concerns and student issues.</span></div>'
+                '<div><strong>Holds to account</strong><span>Monitors resolutions and exercises oversight of the Student Council.</span></div>'
+                '<div><strong>Meets regularly</strong><span>Convenes at least twice each semester under the Constitution.</span></div></div>'
+                '</article>'
+                '<article class="student-association-component student-association-uec" id="uec">'
+                '<div class="student-association-component-heading"><span class="student-association-component-icon" aria-hidden="true">02</span>'
+                '<div><p class="student-association-eyebrow">Independent electoral commission</p><h3>University Electoral Commission</h3></div></div>'
+                '<p>The UEC administers specified TUMSA elections under the Constitution, supporting an orderly process from nominations through the announcement of results.</p>'
+                '<div class="student-association-function-grid"><div><strong>Conducts elections</strong><span>For Congress, the Student Council, class representatives and team captains.</span></div>'
+                '<div><strong>Oversees nominations</strong><span>Provides contestants with relevant information and guidance.</span></div>'
+                '<div><strong>Maintains order</strong><span>During campaigns, polling, counting and tallying.</span></div>'
+                '<div><strong>Supports fair process</strong><span>Congress vets and appoints seven student members to the UEC.</span></div></div>'
+                '</article></div>'
+                '<p class="student-association-source">This overview is based on the TUMSA Constitution (April 2020); consult the Constitution for full provisions.</p>'
+                '</div></section>'
+            )
+            return h + about + leaders + components
         crumbs = breadcrumbs(root, [("Home", L(root)), ("Student Life", L(root, "student-life")), (t["title"], "")])
         secondary_action = (
             '<a class="btn btn-secondary" href="https://www.tumsocial.co.ke/politics" target="_blank" rel="noopener">'

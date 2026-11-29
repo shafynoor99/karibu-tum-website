@@ -336,6 +336,16 @@
       "short": "Learn how TUMSA represents students, supports welfare and provides ways to participate in University life.",
       "image": "screenshots/tumsa.png",
       "image_alt": "TUMSA Comrades Project Alliance student banner",
+      "sample_leaders": [
+        {"name": "Alex Demo Member", "role": "President", "phone": "+254 7XX XXX 001", "initials": "AD"},
+        {"name": "Bailey Demo Member", "role": "Deputy President", "phone": "+254 7XX XXX 002", "initials": "BD"},
+        {"name": "Casey Demo Member", "role": "Secretary-General", "phone": "+254 7XX XXX 003", "initials": "CD"},
+        {"name": "Drew Demo Member", "role": "Treasurer", "phone": "+254 7XX XXX 004", "initials": "DD"},
+        {"name": "Emery Demo Member", "role": "Academic Affairs Secretary", "phone": "+254 7XX XXX 005", "initials": "ED"},
+        {"name": "Finley Demo Member", "role": "Welfare Secretary", "phone": "+254 7XX XXX 006", "initials": "FD"},
+        {"name": "Gray Demo Member", "role": "Sports & Entertainment Secretary", "phone": "+254 7XX XXX 007", "initials": "GD"},
+        {"name": "Harper Demo Member", "role": "Gender & Inclusion Representative", "phone": "+254 7XX XXX 008", "initials": "HD"}
+      ],
       "hero_intro": "The Technical University of Mombasa Students Association (TUMSA) represents students, advocates for their welfare and provides a democratic channel for student participation.",
       "about": [
         "TUMSA is the students’ representative association at the Technical University of Mombasa. Guided by its Constitution, it works to represent students’ rights, interests and aspirations and to provide a democratic way to raise concerns and contribute to University life.",
