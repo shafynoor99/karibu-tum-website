@@ -462,6 +462,9 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 def page(rel_path, title, desc, active, body, lightbox=False):
     depth = rel_path.count("/")
     root = "../" * depth
+    stylesheet = f"{root}assets/css/styles.css"
+    if rel_path == "student-life/student-association/index.html":
+        stylesheet += "?v=2"
     lb = ('<dialog class="lightbox" id="lightbox" aria-label="Enlarged photograph"><button type="button" class="btn btn-outline-light close">'
           'Close</button><img src="" alt=""><p></p></dialog>') if lightbox else ""
     out = f'''<!DOCTYPE html>
@@ -473,7 +476,7 @@ def page(rel_path, title, desc, active, body, lightbox=False):
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0C7C40">
 <link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="{root}assets/css/styles.css">
+<link rel="stylesheet" href="{stylesheet}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
