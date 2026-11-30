@@ -336,15 +336,15 @@
       "short": "Learn how TUMSA represents students, supports welfare and provides ways to participate in University life.",
       "image": "screenshots/tumsa.png",
       "image_alt": "TUMSA Comrades Project Alliance student banner",
-      "sample_leaders": [
-        {"name": "Alex Demo Member", "role": "President", "phone": "+254 7XX XXX 001", "initials": "AD"},
-        {"name": "Bailey Demo Member", "role": "Deputy President", "phone": "+254 7XX XXX 002", "initials": "BD"},
-        {"name": "Casey Demo Member", "role": "Secretary-General", "phone": "+254 7XX XXX 003", "initials": "CD"},
-        {"name": "Drew Demo Member", "role": "Treasurer", "phone": "+254 7XX XXX 004", "initials": "DD"},
-        {"name": "Emery Demo Member", "role": "Academic Affairs Secretary", "phone": "+254 7XX XXX 005", "initials": "ED"},
-        {"name": "Finley Demo Member", "role": "Welfare Secretary", "phone": "+254 7XX XXX 006", "initials": "FD"},
-        {"name": "Gray Demo Member", "role": "Sports & Entertainment Secretary", "phone": "+254 7XX XXX 007", "initials": "GD"},
-        {"name": "Harper Demo Member", "role": "Gender & Inclusion Representative", "phone": "+254 7XX XXX 008", "initials": "HD"}
+      "leaders": [
+        {"name": "Ivan Kiriza", "role": "President", "phone": "0794102882", "image": "assets/images/student-life/Tumsa leaders/IVAN KIRIZA President 0794102882.jpeg"},
+        {"name": "Perinah Motari", "role": "Deputy President", "phone": "0743033825", "image": "assets/images/student-life/Tumsa leaders/Perinah motari Deputy President 0743033825.jpeg"},
+        {"name": "Meshack Wambua", "role": "Secretary General", "phone": "0719598883", "image": "assets/images/student-life/Tumsa leaders/Meshack Wambua Secretary general 0719598883.jpeg"},
+        {"name": "Evans Mugendi", "role": "Finance", "phone": "0114687714", "image": "assets/images/student-life/Tumsa leaders/EVANS MUGENDI Finance 0114687714.jpeg"},
+        {"name": "Arphaxad Matundu Mutisya", "role": "Academics", "phone": "0757908965", "image": "assets/images/student-life/Tumsa leaders/ARPHAXAD MATUNDU MUTISYA Academics 0757908965.jpeg"},
+        {"name": "Dacy Atieno Aketch", "role": "Gender", "phone": "0708564282", "image": "assets/images/student-life/Tumsa leaders/Dacy Atieno Aketch Gender 0708564282.jpeg"},
+        {"name": "Haula Issa Ahmed", "role": "Sports", "phone": "0733231000", "image": "assets/images/student-life/Tumsa leaders/Haula issa ahmed Sports 0733231000.jpeg"},
+        {"name": "Sambili Chrispinus", "role": "Accommodation and Social Welfare Secretary", "phone": "0758468731", "image": "assets/images/student-life/Tumsa leaders/Sambili Chrispinus Accommodation and Social welfare secretary 0758468731.jpeg"}
       ],
       "hero_intro": "The Technical University of Mombasa Students Association (TUMSA) represents students, advocates for their welfare and provides a democratic channel for student participation.",
       "about": [

@@ -956,23 +956,21 @@ def build_life_detail(t):
                 '<article><strong>04</strong><span>Unity &amp; inclusion</span></article></div></aside>'
                 '</div></div></section>'
             )
-            sample_leaders = t.get("sample_leaders", [])
+            leaders_data = t.get("leaders", [])
             leader_cards = "".join(
                 f'<article class="student-association-leader-card">'
-                f'<div class="student-association-leader-photo" role="img" aria-label="Illustrative portrait placeholder for {e(leader["name"])}">'
-                f'<span aria-hidden="true">{e(leader["initials"])}</span></div>'
-                f'<div class="student-association-leader-details"><p class="student-association-leader-status">Sample profile</p>'
+                f'<div class="student-association-leader-photo"><img src="{root}{e(leader["image"])}" alt="Portrait of {e(leader["name"])}" loading="lazy" decoding="async"></div>'
+                f'<div class="student-association-leader-details">'
                 f'<h3>{e(leader["name"])}</h3><p class="student-association-leader-role">{e(leader["role"])}</p>'
-                f'<p class="student-association-leader-phone"><span>Phone</span>{e(leader["phone"])}</p></div></article>'
-                for leader in sample_leaders
+                f'<p class="student-association-leader-phone"><span>Phone</span><a href="tel:{e(leader["phone"])}">{e(leader["phone"])}</a></p></div></article>'
+                for leader in leaders_data
             )
             leaders = (
                 '<section class="section section-soft student-association-leaders" id="leaders" aria-labelledby="leaders-h">'
                 '<div class="container"><div class="section-head"><div><span class="gold-bar" aria-hidden="true"></span>'
                 '<p class="student-association-eyebrow">Leadership</p><h2 id="leaders-h">Current TUMSA leaders</h2>'
-                '<p>Sample roster preview — replace these demo profiles with confirmed office-holders before publishing.</p></div></div>'
+                '<p>Meet the student representatives serving the TUM community.</p></div></div>'
                 f'<div class="student-association-leader-grid">{leader_cards}</div>'
-                '<p class="student-association-demo-note">All names, roles and masked phone numbers below are fictional layout samples, not real TUMSA member details.</p>'
                 '</div></section>'
             )
             components = (
